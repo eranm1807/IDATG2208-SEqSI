@@ -61,7 +61,7 @@ class PerImageStandardize(nn.Module):
         m = x.mean(dim=(1, 2, 3), keepdim=True)
         s = x.std(dim=(1, 2, 3), keepdim=True)
         return self.net((x - m) / (s + self.eps))
-VARIANTS = {'standard': dict(bias=True, zero_sum_first=False), 'seqsi': dict(bias=False, zero_sum_first=True)}
+VARIANTS = {'standard': dict(bias=True, zero_sum_first=False), 'seq': dict(bias=False, zero_sum_first=False), 'si': dict(bias=True, zero_sum_first=True), 'seqsi': dict(bias=False, zero_sum_first=True)}
 
 class SmallCNN(nn.Module):
 
