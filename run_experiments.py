@@ -12,9 +12,9 @@ SEEDS3 = list(range(3))
 def grid(**kw):
     keys = list(kw)
     return [dict(BASE, **dict(zip(keys, vals))) for vals in itertools.product(*(kw[k] for k in keys))]
-GROUPS = {'E': grid(dataset=['cifar10'], variant=['standard', 'seqsi'], seed=[0]), 'D_main': grid(dataset=DATASETS, variant=['standard', 'seqsi'], seed=SEEDS5), 'D_depth': grid(dataset=DATASETS, variant=['standard', 'seqsi'], convs_per_stage=[1, 3], seed=SEEDS3), 'D_bn': grid(dataset=DATASETS, variant=['standard', 'seqsi'], bn=['standard', 'scale'], seed=SEEDS3), 'B': grid(dataset=DATASETS, variant=['standard'], aug=['photometric'], seed=SEEDS5) + grid(dataset=DATASETS, variant=['standard'], preproc=['standardize'], seed=SEEDS5)}
-ORDER = ['E', 'D_main', 'D_depth', 'D_bn', 'B']
-CIFAR10C_GROUPS = {'D_main', 'B'}
+GROUPS = {'E': grid(dataset=['cifar10'], variant=['standard', 'seqsi'], seed=[0]), 'D_main': grid(dataset=DATASETS, variant=['standard', 'seqsi'], seed=SEEDS5), 'D_depth': grid(dataset=DATASETS, variant=['standard', 'seqsi'], convs_per_stage=[1, 3], seed=SEEDS3), 'D_bn': grid(dataset=DATASETS, variant=['standard', 'seqsi'], bn=['standard', 'scale'], seed=SEEDS3), 'B': grid(dataset=DATASETS, variant=['standard'], aug=['photometric'], seed=SEEDS5) + grid(dataset=DATASETS, variant=['standard'], preproc=['standardize'], seed=SEEDS5), 'A': grid(dataset=DATASETS, variant=['seqsi'], aug=['photometric'], seed=SEEDS5) + grid(dataset=DATASETS, variant=['seq', 'si'], seed=SEEDS5)}
+ORDER = ['E', 'D_main', 'D_depth', 'D_bn', 'B', 'A']
+CIFAR10C_GROUPS = {'D_main', 'B', 'A'}
 
 def run_name(cfg):
     return f"{cfg['dataset']}_{cfg['variant']}_cps{cfg['convs_per_stage']}_bn-{cfg['bn']}_pre-{cfg['preproc']}_aug-{cfg['aug']}_s{cfg['seed']}"
@@ -79,7 +79,7 @@ def run_one(cfg, out_dir, data_root, device, cifar10c_dir=None, save_ckpt=True):
     t1 = time.time()
     ev = L.evaluate_model(model, data, cifar10c_dir=cifar10c_dir)
     eval_time = time.time() - t1
-    res = dict(name=name, config=cfg, params=L.count_params(model), train_time_s=train_time, eval_time_s=eval_time, history=hist, **ev)
+    res = dict(name=name, config=cfg, params=L.count_params(model), gpu=L.gpu_info(), train_time_s=train_time, eval_time_s=eval_time, history=hist, **ev)
     L.save_json(res, path)
     if save_ckpt:
         os.makedirs(os.path.join(out_dir, 'checkpoints'), exist_ok=True)
@@ -92,7 +92,7 @@ def run_groups(groups, out_dir='results', data_root='./data', device=None, use_c
     device = device or ('cuda' if torch.cuda.is_available() else 'cpu')
     todo = unique_configs(groups)
     done = [c for _, c, _ in todo if os.path.exists(os.path.join(out_dir, 'runs', run_name(c) + '.json'))]
-    print(f'{len(todo)} runs in {groups}: {len(done)} done, {len(todo) - len(done)} left. Device: {device}')
+    print(f'{len(todo)} runs in {groups}: {len(done)} done, {len(todo) - len(done)} left. Device: {L.gpu_info()}')
     c10c = None
     if use_cifar10c and any((w and c['dataset'] == 'cifar10' for _, c, w in todo)):
         c10c = L.download_cifar10c(data_root)
