@@ -82,6 +82,18 @@ def curve(df, by, col='acc'):
         rows.append((v, m, h, len(g)))
     return pd.DataFrame(rows, columns=[by, 'mean', 'ci', 'n']).sort_values(by)
 
+def holm(pvals):
+    p = np.asarray(pvals, dtype=float)
+    out = np.full_like(p, np.nan)
+    ok = ~np.isnan(p)
+    idx = np.argsort(np.where(ok, p, np.inf))
+    m, running = (ok.sum(), 0.0)
+    for rank, i in enumerate(idx):
+        if not ok[i]:
+            continue
+        running = max(running, min(1.0, (m - rank) * p[i]))
+        out[i] = running
+    return out
 PAIRS = [('SEqSI', 'Standard'), ('Standard + aug.', 'SEqSI'), ('Standard + std.', 'SEqSI'), ('SEqSI + aug.', 'SEqSI'), ('SEq', 'SEqSI'), ('SI', 'SEqSI')]
 TEST_METRICS = [('clean_acc', 'Clean'), ('affine_clip_mean', 'Clipped affine'), ('corr_mean', 'Corruptions'), ('spatial_mean', 'Spatial shift'), ('c10c_mean', 'CIFAR-10-C')]
 
@@ -113,6 +125,7 @@ def significance(R):
                 block.append(dict(dataset=ds, A=a, B=b, metric=cname, n=len(m), diff_pp=mean, ci_pp=h, p_t=p_t, p_wilcoxon=p_w))
         if block:
             bdf = pd.DataFrame(block)
+            bdf['p_holm'] = holm(bdf['p_t'].values)
             rows.append(bdf)
     return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
 
