@@ -345,6 +345,8 @@ def make_all(run_dir='results/runs', out_dir='results', show=False):
         save(fig_reliability(runs, ds), f'reliability_{ds}')
         save(fig_spatial(SPA, ds, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.']), f'spatial_{ds}')
         save(fig_depth_bn(R, ds), f'depth_bn_{ds}')
+        if len(_present(R[(R['dataset'] == ds) & (R['family'] == 'main')], ['SEq', 'SI'])):
+            save(fig_affine(AFF, ds, ['Standard', 'SEq', 'SI', 'SEqSI']), f'ablation_{ds}')
     if 'c10c_mean' in R:
         save(fig_cifar10c(R, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.']), 'cifar10c')
     tables = {'main': table_main(R), 'invariance': table_invariance(R), 'compute': table_compute(R)}
