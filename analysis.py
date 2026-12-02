@@ -339,16 +339,16 @@ def make_all(run_dir='results/runs', out_dir='results', show=False):
     for ds in sorted(R['dataset'].unique()):
         save(fig_affine(AFF, ds, ['Standard', 'SEqSI']), f'affine_{ds}')
         if len(_present(AFF[AFF['dataset'] == ds], MODELS)) > 2:
-            save(fig_affine(AFF, ds, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.']), f'affine_all_{ds}')
-        save(fig_corruptions(COR, R, ds, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.']), f'corruptions_{ds}')
+            save(fig_affine(AFF, ds, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.', 'SEqSI + aug.']), f'affine_all_{ds}')
+        save(fig_corruptions(COR, R, ds, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.', 'SEqSI + aug.']), f'corruptions_{ds}')
         save(fig_calibration(AFF, ds), f'calibration_{ds}')
         save(fig_reliability(runs, ds), f'reliability_{ds}')
-        save(fig_spatial(SPA, ds, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.']), f'spatial_{ds}')
+        save(fig_spatial(SPA, ds, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.', 'SEqSI + aug.']), f'spatial_{ds}')
         save(fig_depth_bn(R, ds), f'depth_bn_{ds}')
         if len(_present(R[(R['dataset'] == ds) & (R['family'] == 'main')], ['SEq', 'SI'])):
             save(fig_affine(AFF, ds, ['Standard', 'SEq', 'SI', 'SEqSI']), f'ablation_{ds}')
     if 'c10c_mean' in R:
-        save(fig_cifar10c(R, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.']), 'cifar10c')
+        save(fig_cifar10c(R, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.', 'SEqSI + aug.']), 'cifar10c')
     tables = {'main': table_main(R), 'invariance': table_invariance(R), 'compute': table_compute(R)}
     for k, v in tables.items():
         if v:
