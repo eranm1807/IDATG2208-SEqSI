@@ -82,6 +82,40 @@ def curve(df, by, col='acc'):
         rows.append((v, m, h, len(g)))
     return pd.DataFrame(rows, columns=[by, 'mean', 'ci', 'n']).sort_values(by)
 
+PAIRS = [('SEqSI', 'Standard'), ('Standard + aug.', 'SEqSI'), ('Standard + std.', 'SEqSI'), ('SEqSI + aug.', 'SEqSI'), ('SEq', 'SEqSI'), ('SI', 'SEqSI')]
+TEST_METRICS = [('clean_acc', 'Clean'), ('affine_clip_mean', 'Clipped affine'), ('corr_mean', 'Corruptions'), ('spatial_mean', 'Spatial shift'), ('c10c_mean', 'CIFAR-10-C')]
+
+def significance(R):
+    rows = []
+    main = R[R['family'] == 'main']
+    for ds, d in main.groupby('dataset'):
+        block = []
+        for a, b in PAIRS:
+            A, B = (d[d['model'] == a], d[d['model'] == b])
+            if A.empty or B.empty:
+                continue
+            for col, cname in TEST_METRICS:
+                if col not in d or A[col].isna().all():
+                    continue
+                m = A[['seed', col]].merge(B[['seed', col]], on='seed', suffixes=('_a', '_b')).dropna()
+                if len(m) < 2:
+                    continue
+                diff = 100 * (m[col + '_a'] - m[col + '_b'])
+                mean, h = ci95(diff)
+                if np.allclose(diff, diff.iloc[0]):
+                    p_t = 0.0 if abs(diff.iloc[0]) > 1e-12 else 1.0
+                else:
+                    p_t = stats.ttest_rel(m[col + '_a'], m[col + '_b']).pvalue
+                try:
+                    p_w = stats.wilcoxon(diff).pvalue if np.any(diff != 0) else 1.0
+                except ValueError:
+                    p_w = np.nan
+                block.append(dict(dataset=ds, A=a, B=b, metric=cname, n=len(m), diff_pp=mean, ci_pp=h, p_t=p_t, p_wilcoxon=p_w))
+        if block:
+            bdf = pd.DataFrame(block)
+            rows.append(bdf)
+    return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
+
 def _line(ax, c, label, ls='-', band=True, style_of=None):
     st = dict(STYLE.get(style_of or label, dict(color='black', marker='o')))
     if style_of is not None:
@@ -322,6 +356,7 @@ def make_all(run_dir='results/runs', out_dir='results', show=False):
         print('No runs found in', run_dir)
         return None
     R, AFF, COR, SPA, C10 = build_frames(runs)
+    S = significance(R)
     fig_dir, tab_dir = (os.path.join(out_dir, 'figures'), os.path.join(out_dir, 'tables'))
     os.makedirs(fig_dir, exist_ok=True)
     os.makedirs(tab_dir, exist_ok=True)
@@ -355,6 +390,8 @@ def make_all(run_dir='results/runs', out_dir='results', show=False):
             with open(os.path.join(tab_dir, k + '.tex'), 'w') as f:
                 f.write(v + '\n')
     R.to_csv(os.path.join(out_dir, 'runs_summary.csv'), index=False)
+    if not S.empty:
+        S.to_csv(os.path.join(out_dir, 'significance.csv'), index=False)
     text = summary_text(R)
     with open(os.path.join(out_dir, 'summary.md'), 'w') as f:
         f.write(text + '\n')
