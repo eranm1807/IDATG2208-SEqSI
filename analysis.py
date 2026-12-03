@@ -1,3 +1,4 @@
+import argparse
 import glob
 import json
 import os
@@ -359,7 +360,7 @@ def table_compute(R):
     return '\n'.join(lines)
 SUMMARY_COLS = ['clean_acc', 'affine_pure_worst', 'affine_clip_mean', 'affine_clip_worst', 'corr_mean', 'spatial_worst', 'c10c_mean', 'clean_ece', 'pure_conf_range', 'pure_conf_norm_range', 'inv_err', 'inv_agree']
 
-def summary_text(R):
+def summary_text(R, S):
     out = [f"Runs: {len(R)} | GPU: {', '.join(sorted(set(R['gpu'])))} | total training time: {R['train_time_min'].sum() / 60:.2f} h"]
     for (ds, fam), d in R.groupby(['dataset', 'family']):
         out.append(f'\n## {ds} / {fam}')
@@ -374,6 +375,10 @@ def summary_text(R):
                     else:
                         parts.append(f'{c}={mm:.4f}' + ('' if np.isnan(h) else f'±{h:.4f}'))
             out.append(f'- {m}: ' + ', '.join(parts))
+    if not S.empty:
+        out.append('\n## Significance (A - B, percentage points)')
+        for _, r in S.iterrows():
+            out.append(f"- {r['dataset']} {r['A']} vs {r['B']} [{r['metric']}]: {r['diff_pp']:+.2f}±{r['ci_pp']:.2f} pp, p={r['p_t']:.4f}, p_holm={r['p_holm']:.4f}, wilcoxon={r['p_wilcoxon']:.4f}")
     return '\n'.join(out)
 
 def make_all(run_dir='results/runs', out_dir='results', show=False):
@@ -418,9 +423,15 @@ def make_all(run_dir='results/runs', out_dir='results', show=False):
     R.to_csv(os.path.join(out_dir, 'runs_summary.csv'), index=False)
     if not S.empty:
         S.to_csv(os.path.join(out_dir, 'significance.csv'), index=False)
-    text = summary_text(R)
+    text = summary_text(R, S)
     with open(os.path.join(out_dir, 'summary.md'), 'w') as f:
         f.write(text + '\n')
     print(f"Figures: {', '.join(made)}")
     print(f"Tables: {', '.join((k for k, v in tables.items() if v))}")
     return text
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--runs', default='results/runs')
+    ap.add_argument('--out', default='results')
+    a = ap.parse_args()
+    print(make_all(a.runs, a.out))
