@@ -336,6 +336,19 @@ def table_invariance(R):
     lines += ['\\bottomrule', '\\end{tabular}', '\\end{table}']
     return '\n'.join(lines)
 
+def table_significance(S):
+    if S.empty:
+        return ''
+    lines = ['\\begin{table}[t]', '\\centering', '\\small', '\\setlength{\\tabcolsep}{4pt}', '\\caption{Paired comparisons over seeds. $\\Delta$ = A $-$ B in percentage points (mean $\\pm$ 95\\,\\% CI); $p$: paired $t$-test; $p_{\\mathrm{Holm}}$: Holm-corrected within each dataset. Bold: $p_{\\mathrm{Holm}}<0.05$.}', '\\label{tab:significance}', '\\begin{tabular}{lllrcc}', '\\toprule', 'Dataset & A vs.\\ B & Metric & $\\Delta$ (pp) & $p$ & $p_{\\mathrm{Holm}}$ \\\\', '\\midrule']
+    for _, r in S.iterrows():
+        delta = f"{r['diff_pp']:+.1f}" + ('' if np.isnan(r['ci_pp']) else f"$\\pm${r['ci_pp']:.1f}")
+        ph = f"{r['p_holm']:.3f}"
+        if r['p_holm'] < 0.05:
+            ph = '\\textbf{' + ph + '}'
+        lines.append(f"{DS_NAME[r['dataset']]} & {r['A']} vs.\\ {r['B']} & {r['metric']} & {delta} & {r['p_t']:.3f} & {ph} \\\\")
+    lines += ['\\bottomrule', '\\end{tabular}', '\\end{table}']
+    return '\n'.join(lines)
+
 def table_compute(R):
     g = R.groupby(['dataset', 'family']).agg(runs=('seed', 'size'), train_h=('train_time_min', lambda x: x.sum() / 60), eval_h=('eval_time_min', lambda x: x.sum() / 60))
     gpu = ', '.join(sorted(set(R['gpu'])))
@@ -397,7 +410,7 @@ def make_all(run_dir='results/runs', out_dir='results', show=False):
             save(fig_affine(AFF, ds, ['Standard', 'SEq', 'SI', 'SEqSI']), f'ablation_{ds}')
     if 'c10c_mean' in R:
         save(fig_cifar10c(R, ['Standard', 'SEqSI', 'Standard + aug.', 'Standard + std.', 'SEqSI + aug.']), 'cifar10c')
-    tables = {'main': table_main(R), 'invariance': table_invariance(R), 'compute': table_compute(R)}
+    tables = {'main': table_main(R), 'invariance': table_invariance(R), 'significance': table_significance(S), 'compute': table_compute(R)}
     for k, v in tables.items():
         if v:
             with open(os.path.join(tab_dir, k + '.tex'), 'w') as f:
