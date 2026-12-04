@@ -2,6 +2,24 @@
 
 Portfolio project in IDATG2208 Machine Learning (NTNU, autumn 2026), project 8. Scaled-down reproduction of Messaoudi et al., *Designing Affine-Invariant Neural Networks for Photometric Corruption Robustness and Generalization* (ICLR 2026), on CIFAR-10 and Fashion-MNIST.
 
+## One-command run
+
+```
+pip install -r requirements.txt
+bash run_all.sh
+```
+
+`run_all.sh` trains and evaluates all 118 models and then produces every figure (`results/figures/*.pdf`), every LaTeX table (`results/tables/*.tex`) and a text summary (`results/summary.md`). Each finished run is stored as `results/runs/<name>.json` and is skipped when the script is started again, so an interrupted run can simply be resumed.
+
+The experiment groups can also be run separately:
+
+```
+python run_experiments.py --groups E
+python run_experiments.py --groups D_main D_depth D_bn
+python run_experiments.py --groups B A
+python analysis.py --runs results/runs --out results
+```
+
 ## Google Colab
 
 All results in the report were produced in Google Colab on a single Tesla T4 GPU. To run there, upload the three `.py` files, select a GPU runtime and run:
