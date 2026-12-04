@@ -1,0 +1,67 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Paired comparisons over seeds. $\Delta$ = A $-$ B in percentage points (mean $\pm$ 95\,\% CI); $p$: paired $t$-test; $p_{\mathrm{Holm}}$: Holm-corrected within each dataset. Bold: $p_{\mathrm{Holm}}<0.05$.}
+\label{tab:significance}
+\begin{tabular}{lllrcc}
+\toprule
+Dataset & A vs.\ B & Metric & $\Delta$ (pp) & $p$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+CIFAR-10 & SEqSI vs.\ Standard & Clean & -0.0$\pm$0.4 & 0.906 & 1.000 \\
+CIFAR-10 & SEqSI vs.\ Standard & Clipped affine & +11.0$\pm$0.7 & 0.000 & \textbf{0.000} \\
+CIFAR-10 & SEqSI vs.\ Standard & Corruptions & -2.0$\pm$0.6 & 0.001 & \textbf{0.013} \\
+CIFAR-10 & SEqSI vs.\ Standard & Spatial shift & +1.0$\pm$1.3 & 0.099 & 1.000 \\
+CIFAR-10 & SEqSI vs.\ Standard & CIFAR-10-C & +1.7$\pm$0.6 & 0.001 & \textbf{0.023} \\
+CIFAR-10 & Standard + aug. vs.\ SEqSI & Clean & -0.2$\pm$0.5 & 0.354 & 1.000 \\
+CIFAR-10 & Standard + aug. vs.\ SEqSI & Clipped affine & +3.1$\pm$0.2 & 0.000 & \textbf{0.000} \\
+CIFAR-10 & Standard + aug. vs.\ SEqSI & Corruptions & +3.8$\pm$0.8 & 0.000 & \textbf{0.004} \\
+CIFAR-10 & Standard + aug. vs.\ SEqSI & Spatial shift & -14.3$\pm$4.4 & 0.001 & \textbf{0.019} \\
+CIFAR-10 & Standard + aug. vs.\ SEqSI & CIFAR-10-C & +2.0$\pm$0.7 & 0.001 & \textbf{0.023} \\
+CIFAR-10 & Standard + std. vs.\ SEqSI & Clean & -0.0$\pm$0.4 & 0.896 & 1.000 \\
+CIFAR-10 & Standard + std. vs.\ SEqSI & Clipped affine & -0.2$\pm$0.3 & 0.129 & 1.000 \\
+CIFAR-10 & Standard + std. vs.\ SEqSI & Corruptions & +1.5$\pm$0.5 & 0.001 & \textbf{0.021} \\
+CIFAR-10 & Standard + std. vs.\ SEqSI & Spatial shift & -1.5$\pm$1.2 & 0.025 & 0.347 \\
+CIFAR-10 & Standard + std. vs.\ SEqSI & CIFAR-10-C & +0.9$\pm$0.3 & 0.002 & \textbf{0.033} \\
+CIFAR-10 & SEqSI + aug. vs.\ SEqSI & Clean & +0.2$\pm$0.4 & 0.278 & 1.000 \\
+CIFAR-10 & SEqSI + aug. vs.\ SEqSI & Clipped affine & +4.8$\pm$0.2 & 0.000 & \textbf{0.000} \\
+CIFAR-10 & SEqSI + aug. vs.\ SEqSI & Corruptions & -0.4$\pm$0.8 & 0.243 & 1.000 \\
+CIFAR-10 & SEqSI + aug. vs.\ SEqSI & Spatial shift & +0.3$\pm$0.4 & 0.109 & 1.000 \\
+CIFAR-10 & SEqSI + aug. vs.\ SEqSI & CIFAR-10-C & -0.4$\pm$0.6 & 0.111 & 1.000 \\
+CIFAR-10 & SEq vs.\ SEqSI & Clean & -0.1$\pm$0.4 & 0.434 & 1.000 \\
+CIFAR-10 & SEq vs.\ SEqSI & Clipped affine & -9.1$\pm$0.5 & 0.000 & \textbf{0.000} \\
+CIFAR-10 & SEq vs.\ SEqSI & Corruptions & +2.4$\pm$0.9 & 0.002 & \textbf{0.035} \\
+CIFAR-10 & SEq vs.\ SEqSI & Spatial shift & -0.8$\pm$1.3 & 0.146 & 1.000 \\
+CIFAR-10 & SEq vs.\ SEqSI & CIFAR-10-C & -1.2$\pm$0.7 & 0.009 & 0.133 \\
+CIFAR-10 & SI vs.\ SEqSI & Clean & +0.3$\pm$0.4 & 0.154 & 1.000 \\
+CIFAR-10 & SI vs.\ SEqSI & Clipped affine & -5.9$\pm$0.4 & 0.000 & \textbf{0.000} \\
+CIFAR-10 & SI vs.\ SEqSI & Corruptions & -0.4$\pm$1.5 & 0.454 & 1.000 \\
+CIFAR-10 & SI vs.\ SEqSI & Spatial shift & +0.9$\pm$0.5 & 0.007 & 0.109 \\
+CIFAR-10 & SI vs.\ SEqSI & CIFAR-10-C & -3.0$\pm$1.1 & 0.001 & \textbf{0.028} \\
+Fashion-MNIST & SEqSI vs.\ Standard & Clean & -0.3$\pm$0.2 & 0.009 & 0.113 \\
+Fashion-MNIST & SEqSI vs.\ Standard & Clipped affine & +21.8$\pm$2.9 & 0.000 & \textbf{0.001} \\
+Fashion-MNIST & SEqSI vs.\ Standard & Corruptions & +2.3$\pm$0.7 & 0.001 & \textbf{0.012} \\
+Fashion-MNIST & SEqSI vs.\ Standard & Spatial shift & +13.2$\pm$2.5 & 0.000 & \textbf{0.002} \\
+Fashion-MNIST & Standard + aug. vs.\ SEqSI & Clean & +0.1$\pm$0.2 & 0.167 & 1.000 \\
+Fashion-MNIST & Standard + aug. vs.\ SEqSI & Clipped affine & +4.2$\pm$0.2 & 0.000 & \textbf{0.000} \\
+Fashion-MNIST & Standard + aug. vs.\ SEqSI & Corruptions & -1.6$\pm$0.4 & 0.000 & \textbf{0.005} \\
+Fashion-MNIST & Standard + aug. vs.\ SEqSI & Spatial shift & -17.9$\pm$5.2 & 0.001 & \textbf{0.011} \\
+Fashion-MNIST & Standard + std. vs.\ SEqSI & Clean & +0.1$\pm$0.2 & 0.151 & 1.000 \\
+Fashion-MNIST & Standard + std. vs.\ SEqSI & Clipped affine & -0.1$\pm$0.3 & 0.617 & 1.000 \\
+Fashion-MNIST & Standard + std. vs.\ SEqSI & Corruptions & +0.0$\pm$0.8 & 0.974 & 1.000 \\
+Fashion-MNIST & Standard + std. vs.\ SEqSI & Spatial shift & -5.1$\pm$1.4 & 0.000 & \textbf{0.008} \\
+Fashion-MNIST & SEqSI + aug. vs.\ SEqSI & Clean & -0.0$\pm$0.1 & 0.854 & 1.000 \\
+Fashion-MNIST & SEqSI + aug. vs.\ SEqSI & Clipped affine & +3.9$\pm$0.2 & 0.000 & \textbf{0.000} \\
+Fashion-MNIST & SEqSI + aug. vs.\ SEqSI & Corruptions & -0.1$\pm$1.0 & 0.882 & 1.000 \\
+Fashion-MNIST & SEqSI + aug. vs.\ SEqSI & Spatial shift & +0.5$\pm$0.5 & 0.050 & 0.552 \\
+Fashion-MNIST & SEq vs.\ SEqSI & Clean & +0.2$\pm$0.2 & 0.067 & 0.669 \\
+Fashion-MNIST & SEq vs.\ SEqSI & Clipped affine & -16.2$\pm$1.7 & 0.000 & \textbf{0.000} \\
+Fashion-MNIST & SEq vs.\ SEqSI & Corruptions & -0.2$\pm$0.5 & 0.425 & 1.000 \\
+Fashion-MNIST & SEq vs.\ SEqSI & Spatial shift & -34.8$\pm$13.7 & 0.002 & \textbf{0.030} \\
+Fashion-MNIST & SI vs.\ SEqSI & Clean & +0.1$\pm$0.3 & 0.559 & 1.000 \\
+Fashion-MNIST & SI vs.\ SEqSI & Clipped affine & -2.8$\pm$0.3 & 0.000 & \textbf{0.001} \\
+Fashion-MNIST & SI vs.\ SEqSI & Corruptions & -1.0$\pm$0.8 & 0.028 & 0.342 \\
+Fashion-MNIST & SI vs.\ SEqSI & Spatial shift & -0.6$\pm$1.0 & 0.165 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

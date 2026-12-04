@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Numerical invariance check on 1{,}000 test images with random $a\in[0.25,4]$ and $b\in[-1,1]$ (float64). Relative error of $f(a\mathbf{x}+b)$ against $a f(\mathbf{x})$ (largest over images and seeds) and fraction of unchanged predictions.}
+\label{tab:invariance}
+\begin{tabular}{llcc}
+\toprule
+Dataset & Model & Max.\ rel.\ error & Unchanged predictions \\
+\midrule
+CIFAR-10 & Standard & 1.2e+01 & 61.3\,\% \\
+CIFAR-10 & SEqSI & 9.9e-15 & 100.0\,\% \\
+CIFAR-10 & Standard + aug. & 3.4e+01 & 68.2\,\% \\
+CIFAR-10 & Standard + std. & 3.0e+00 & 100.0\,\% \\
+CIFAR-10 & SEqSI + aug. & 1.4e-14 & 100.0\,\% \\
+CIFAR-10 & SEq & 1.2e+01 & 63.8\,\% \\
+CIFAR-10 & SI & 3.0e+00 & 90.5\,\% \\
+Fashion-MNIST & Standard & 1.1e+01 & 56.2\,\% \\
+Fashion-MNIST & SEqSI & 1.7e-14 & 100.0\,\% \\
+Fashion-MNIST & Standard + aug. & 1.8e+01 & 73.2\,\% \\
+Fashion-MNIST & Standard + std. & 3.0e+00 & 100.0\,\% \\
+Fashion-MNIST & SEqSI + aug. & 8.1e-15 & 100.0\,\% \\
+Fashion-MNIST & SEq & 9.7e+01 & 47.9\,\% \\
+Fashion-MNIST & SI & 2.5e+00 & 95.8\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}

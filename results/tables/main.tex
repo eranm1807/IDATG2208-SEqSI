@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Test accuracy and calibration (\%, mean $\pm$ 95\,\% CI over seeds). \emph{Pure aff.}: worst case over all unclipped brightness and contrast shifts; \emph{Clipped}: the same shifts clipped to $[0,1]$; \emph{Corrupt.}: mean over gamma, noise, blur and JPEG at severities 1--5; \emph{Spatial}: worst case over the illumination ramp.}
+\label{tab:main}
+\begin{tabular}{lccccccc}
+\toprule
+Model & Clean & Pure aff.\ (worst) & Clipped (mean) & Clipped (worst) & Corrupt.\ (mean) & Spatial (worst) & ECE \\
+\midrule
+\multicolumn{8}{l}{\textit{CIFAR-10}} \\
+Standard & 89.3$\pm$0.1 & 12.7$\pm$4.0 & 64.2$\pm$0.7 & 13.7$\pm$2.0 & 73.8$\pm$0.5 & 68.6$\pm$6.1 & 6.4$\pm$0.1 \\
+SEqSI & 89.2$\pm$0.3 & 89.2$\pm$0.3 & 75.2$\pm$0.3 & 19.0$\pm$1.1 & 71.8$\pm$0.6 & 72.7$\pm$1.8 & 6.4$\pm$0.2 \\
+Standard + aug. & 89.1$\pm$0.2 & 17.6$\pm$4.9 & 78.3$\pm$0.1 & 37.3$\pm$0.8 & 75.5$\pm$0.7 & 30.2$\pm$8.4 & 5.2$\pm$0.2 \\
+Standard + std. & 89.2$\pm$0.3 & 89.2$\pm$0.3 & 75.0$\pm$0.2 & 18.8$\pm$0.5 & 73.3$\pm$0.6 & 67.4$\pm$3.5 & 6.4$\pm$0.2 \\
+SEqSI + aug. & 89.4$\pm$0.2 & 89.4$\pm$0.2 & 80.1$\pm$0.1 & 33.1$\pm$0.5 & 71.4$\pm$0.9 & 73.7$\pm$0.9 & 5.2$\pm$0.2 \\
+SEq & 89.1$\pm$0.2 & 14.7$\pm$4.8 & 66.1$\pm$0.4 & 15.6$\pm$0.5 & 74.1$\pm$0.6 & 69.9$\pm$4.0 & 6.3$\pm$0.2 \\
+SI & 89.5$\pm$0.2 & 19.5$\pm$2.9 & 69.3$\pm$0.4 & 17.9$\pm$1.7 & 71.3$\pm$1.0 & 76.4$\pm$0.9 & 6.3$\pm$0.1 \\
+\multicolumn{8}{l}{\textit{Fashion-MNIST}} \\
+Standard & 94.1$\pm$0.1 & 15.4$\pm$2.9 & 64.6$\pm$2.9 & 15.4$\pm$2.9 & 86.7$\pm$0.4 & 57.3$\pm$5.4 & 4.2$\pm$0.1 \\
+SEqSI & 93.7$\pm$0.1 & 93.7$\pm$0.1 & 86.5$\pm$0.2 & 49.8$\pm$1.5 & 89.1$\pm$0.5 & 88.5$\pm$1.7 & 4.5$\pm$0.1 \\
+Standard + aug. & 93.8$\pm$0.3 & 52.2$\pm$18.4 & 90.6$\pm$0.1 & 70.3$\pm$0.2 & 87.4$\pm$0.7 & 45.2$\pm$9.7 & 3.4$\pm$0.2 \\
+Standard + std. & 93.8$\pm$0.2 & 93.8$\pm$0.2 & 86.4$\pm$0.2 & 47.4$\pm$2.0 & 89.1$\pm$1.0 & 72.2$\pm$4.2 & 4.3$\pm$0.2 \\
+SEqSI + aug. & 93.7$\pm$0.1 & 93.7$\pm$0.1 & 90.4$\pm$0.1 & 66.9$\pm$0.4 & 89.0$\pm$0.8 & 90.0$\pm$1.1 & 4.0$\pm$0.1 \\
+SEq & 93.9$\pm$0.1 & 17.8$\pm$10.0 & 70.3$\pm$1.7 & 25.7$\pm$3.7 & 88.9$\pm$0.3 & 23.9$\pm$15.1 & 4.3$\pm$0.2 \\
+SI & 93.8$\pm$0.2 & 75.7$\pm$1.7 & 83.7$\pm$0.3 & 40.7$\pm$2.4 & 88.1$\pm$0.4 & 87.5$\pm$2.2 & 4.5$\pm$0.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

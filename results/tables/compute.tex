@@ -1,0 +1,24 @@
+\begin{table}[h]
+\centering
+\small
+\caption{Compute used for all experiments (GPU: Tesla T4).}
+\label{tab:compute}
+\begin{tabular}{llrrr}
+\toprule
+Dataset & Experiment group & Runs & Training (h) & Evaluation (h) \\
+\midrule
+CIFAR-10 & bn-scale & 6 & 0.46 & 0.13 \\
+CIFAR-10 & bn-standard & 6 & 0.32 & 0.13 \\
+CIFAR-10 & depth1 & 6 & 0.13 & 0.03 \\
+CIFAR-10 & depth3 & 6 & 0.45 & 0.22 \\
+CIFAR-10 & main & 35 & 1.63 & 1.00 \\
+Fashion-MNIST & bn-scale & 6 & 0.43 & 0.08 \\
+Fashion-MNIST & bn-standard & 6 & 0.31 & 0.08 \\
+Fashion-MNIST & depth1 & 6 & 0.13 & 0.03 \\
+Fashion-MNIST & depth3 & 6 & 0.41 & 0.13 \\
+Fashion-MNIST & main & 35 & 1.51 & 0.44 \\
+\midrule
+Total & & 118 & 5.78 & 2.27 \\
+\bottomrule
+\end{tabular}
+\end{table}
