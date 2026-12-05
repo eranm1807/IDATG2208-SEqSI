@@ -4,7 +4,7 @@ Portfolio project in IDATG2208 Machine Learning (NTNU, autumn 2026), project 8. 
 
 ## One-command run
 
-```
+```bash
 pip install -r requirements.txt
 bash run_all.sh
 ```
@@ -13,7 +13,7 @@ bash run_all.sh
 
 The experiment groups can also be run separately:
 
-```
+```bash
 python run_experiments.py --groups E
 python run_experiments.py --groups D_main D_depth D_bn
 python run_experiments.py --groups B A
