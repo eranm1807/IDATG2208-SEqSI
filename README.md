@@ -39,6 +39,9 @@ AN.make_all(run_dir='results/runs', out_dir='results')
 | `D_depth` | 24 | 1 and 3 convolutions per stage, seeds 0–2 |
 | `D_bn` | 24 | Standard batch normalisation and bias-free scale normalisation, seeds 0–2 |
 | `B` | 20 | Standard CNN with photometric augmentation, and with per-image standardisation, seeds 0–4 |
+| `A` | 30 | SEqSI + augmentation, and the ablations SEq and SI, seeds 0–4 |
+
+Group `E` is a subset of `D_main`, so the total is 118 unique runs. Calibration and the failure analysis are part of the evaluation of every run.
 
 ## Reproducibility
 
