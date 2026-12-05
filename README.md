@@ -30,6 +30,16 @@ RE.run_groups(['all'], out_dir='results', data_root='./data')
 AN.make_all(run_dir='results/runs', out_dir='results')
 ```
 
+## Files
+
+| File | Content |
+|---|---|
+| `seqsi_lib.py` | Models (Standard, SEq, SI, SEqSI), data loading, training, photometric shifts, corruptions, CIFAR-10-C, calibration and evaluation |
+| `run_experiments.py` | All experiment configurations and the resumable runner |
+| `analysis.py` | Figures, tables, confidence intervals and significance tests |
+| `run_all.sh` | One-command script |
+| `results/` | Results used in the report: summary, tables and figures |
+
 ## Experiments
 
 | Group | Runs | Content |
