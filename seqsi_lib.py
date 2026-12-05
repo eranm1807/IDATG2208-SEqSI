@@ -282,7 +282,7 @@ def download_cifar10c(root, names=CIFAR10C_NAMES, log=print):
                 with open(os.path.join(out, base + '.npy'), 'wb') as g:
                     shutil.copyfileobj(f, g)
                 need.remove(base)
-                log(f'  hentet {base}.npy')
+                log(f'  fetched {base}.npy')
                 if not need:
                     break
     return out

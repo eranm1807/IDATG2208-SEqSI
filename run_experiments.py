@@ -116,3 +116,4 @@ if __name__ == '__main__':
     ap.add_argument('--no-ckpt', action='store_true')
     a = ap.parse_args()
     run_groups(a.groups, out_dir=a.out, data_root=a.data, use_cifar10c=not a.no_cifar10c, save_ckpt=not a.no_ckpt)
+    
