@@ -57,3 +57,4 @@ Group `E` is a subset of `D_main`, so the total is 118 unique runs. Calibration 
 
 - Fixed seeds (`seed` in each configuration), deterministic cuDNN and a fixed validation split of 5,000 training images (`split_seed=0`). The test set is used only for the final evaluation.
 - CIFAR-10 and Fashion-MNIST are downloaded automatically via torchvision, and the required CIFAR-10-C files from Zenodo (record 2535967).
+- Compute: the GPU type and the training and evaluation time are stored in every run file and summarised in `results/tables/compute.tex` (5.8 GPU hours of training in total on a Tesla T4).
