@@ -11,6 +11,8 @@ bash run_all.sh
 
 `run_all.sh` trains and evaluates all 118 models and then produces every figure (`results/figures/*.pdf`), every LaTeX table (`results/tables/*.tex`) and a text summary (`results/summary.md`). Each finished run is stored as `results/runs/<name>.json` and is skipped when the script is started again, so an interrupted run can simply be resumed.
 
+The run files used in the report are included in `results/runs/`, so `python analysis.py --runs results/runs --out results` reproduces every figure and table of the report in a few seconds without any training. Because finished runs are skipped, delete `results/runs/` first to retrain all models from scratch.
+
 The experiment groups can also be run separately:
 
 ```bash
@@ -38,7 +40,7 @@ AN.make_all(run_dir='results/runs', out_dir='results')
 | `run_experiments.py` | All experiment configurations and the resumable runner |
 | `analysis.py` | Figures, tables, confidence intervals and significance tests |
 | `run_all.sh` | One-command script |
-| `results/` | Results used in the report: summary, tables and figures |
+| `results/` | Results used in the report: per-run files (`runs/`), summary, tables and figures |
 
 ## Experiments
 
