@@ -13,6 +13,8 @@ bash run_all.sh
 
 The run files used in the report are included in `results/runs/`, so `python analysis.py --runs results/runs --out results` reproduces every figure and table of the report in a few seconds without any training. Because finished runs are skipped, delete `results/runs/` first to retrain all models from scratch.
 
+`python extra_tests.py` prints the remaining numbers of the report that are not in a generated table: the controlled clipping-versus-ramp experiment of Section 5, the interaction tests of the ablation, the paired test of SEqSI + aug. against Standard + aug., and the runs whose temperature fit failed.
+
 The experiment groups can also be run separately:
 
 ```bash
@@ -39,6 +41,7 @@ AN.make_all(run_dir='results/runs', out_dir='results')
 | `seqsi_lib.py` | Models (Standard, SEq, SI, SEqSI), data loading, training, photometric shifts, corruptions, CIFAR-10-C, calibration and evaluation |
 | `run_experiments.py` | All experiment configurations and the resumable runner |
 | `analysis.py` | Figures, tables, confidence intervals and significance tests |
+| `extra_tests.py` | Numbers of the controlled experiment and the additional paired tests reported in the text |
 | `run_all.sh` | One-command script |
 | `results/` | Results used in the report: per-run files (`runs/`), summary, tables and figures |
 
