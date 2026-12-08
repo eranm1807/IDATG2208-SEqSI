@@ -59,7 +59,7 @@ def build_frames(runs):
                 row[f'c10c_{name}'] = g['acc'].mean()
             C10.append(c10.assign(**key))
         R.append(row)
-        AFF.append(aff.assign(**key))
+        AFF.append(aff.assign(**key, t_norm=r['temperature']['t_norm']))
         COR.append(cor.assign(**key))
         SPA.append(spa.assign(**key))
     cat = lambda xs: pd.concat(xs, ignore_index=True) if xs else pd.DataFrame()
@@ -212,17 +212,20 @@ def fig_cifar10c(R, models):
     ax.legend(ncol=min(4, len(models)), frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.18))
     return fig
 
+T_NORM_MIN = 1e-2
+
 def fig_calibration(AFF, dataset, models=('Standard', 'SEqSI')):
     d = AFF[(AFF['dataset'] == dataset) & (AFF['family'] == 'main') & (AFF['kind'] == 'contrast') & ~AFF['clip']]
     models = _present(d, list(models))
     fig, axes = plt.subplots(1, 3, figsize=(FULL_W, 1.9))
     for m in models:
         dm = d[d['model'] == m]
+        dn = dm[dm['t_norm'] > T_NORM_MIN]
         _line(axes[0], curve(dm, 'value', 'acc'), m)
         _line(axes[1], curve(dm, 'value', 'conf'), m)
-        _line(axes[1], curve(dm, 'value', 'conf_norm'), m + ' (norm. logits)', ls='--', band=False, style_of=m)
+        _line(axes[1], curve(dn, 'value', 'conf_norm'), m + ' (norm. logits)', ls='--', band=False, style_of=m)
         _line(axes[2], curve(dm, 'value', 'ece'), m)
-        _line(axes[2], curve(dm, 'value', 'ece_norm'), m + ' (norm. logits)', ls='--', band=False, style_of=m)
+        _line(axes[2], curve(dn, 'value', 'ece_norm'), m + ' (norm. logits)', ls='--', band=False, style_of=m)
     for ax, t in zip(axes, ['accuracy', 'mean confidence', 'ECE']):
         _contrast_axis(ax, sorted(d['value'].unique()), narrow=True)
         ax.set_xlabel('contrast factor $a$')
@@ -313,7 +316,7 @@ MAIN_COLS = [('clean_acc', 'Clean'), ('affine_pure_worst', 'Pure aff.\\ (worst)'
 
 def table_main(R):
     main = R[R['family'] == 'main']
-    lines = ['\\begin{table}[t]', '\\centering', '\\small', '\\setlength{\\tabcolsep}{3.5pt}', '\\caption{Test accuracy and calibration (\\%, mean $\\pm$ 95\\,\\% CI over seeds). \\emph{Pure aff.}: worst case over all unclipped brightness and contrast shifts; \\emph{Clipped}: the same shifts clipped to $[0,1]$; \\emph{Corrupt.}: mean over gamma, noise, blur and JPEG at severities 1--5; \\emph{Spatial}: worst case over the illumination ramp.}', '\\label{tab:main}', '\\begin{tabular}{l' + 'c' * len(MAIN_COLS) + '}', '\\toprule', 'Model & ' + ' & '.join((n for _, n in MAIN_COLS)) + ' \\\\', '\\midrule']
+    lines = ['\\begin{table}[t]', '\\centering', '\\small', '\\setlength{\\tabcolsep}{3.5pt}', '\\caption{Test accuracy and calibration (\\%, mean $\\pm$ 95\\,\\% CI over seeds). \\emph{Pure aff.}: worst case over all unclipped brightness and contrast shifts; \\emph{Clipped}: the same shifts clipped to $[0,1]$; \\emph{Corrupt.}: mean over gamma, noise, blur and JPEG at severities 1--5; \\emph{Spatial}: worst case over the illumination ramp; \\emph{ECE}: clean test set.}', '\\label{tab:main}', '\\begin{tabular}{l' + 'c' * len(MAIN_COLS) + '}', '\\toprule', 'Model & ' + ' & '.join((n for _, n in MAIN_COLS)) + ' \\\\', '\\midrule']
     for ds in ['cifar10', 'fashionmnist']:
         d = main[main['dataset'] == ds]
         if d.empty:
@@ -328,7 +331,7 @@ def table_main(R):
 
 def table_invariance(R):
     main = R[R['family'] == 'main']
-    lines = ['\\begin{table}[t]', '\\centering', '\\small', '\\caption{Numerical invariance check on 1{,}000 test images with random $a\\in[0.25,4]$ and $b\\in[-1,1]$ (float64). Relative error of $f(a\\mathbf{x}+b)$ against $a f(\\mathbf{x})$ (largest over images and seeds) and fraction of unchanged predictions.}', '\\label{tab:invariance}', '\\begin{tabular}{llcc}', '\\toprule', 'Dataset & Model & Max.\\ rel.\\ error & Unchanged predictions \\\\', '\\midrule']
+    lines = ['\\begin{table}[t]', '\\centering', '\\small', '\\caption{Numerical invariance check on 1{,}000 test images with random $a\\in[0.25,4]$ and $b\\in[-1,1]$ (float64). Relative error of $f(a\\mathbf{x}+b)$ against $a f(\\mathbf{x})$ (largest over images and seeds) and fraction of unchanged predictions (lowest over seeds).}', '\\label{tab:invariance}', '\\begin{tabular}{llcc}', '\\toprule', 'Dataset & Model & Max.\\ rel.\\ error & Unchanged predictions \\\\', '\\midrule']
     for ds in ['cifar10', 'fashionmnist']:
         d = main[main['dataset'] == ds]
         for m in _present(d, MODELS):
